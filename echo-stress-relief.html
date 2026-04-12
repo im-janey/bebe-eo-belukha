@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echo — Stress Relief</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0A1628;overflow:hidden;width:100vw;height:100vh;font-family:'Space Grotesk',sans-serif}
+canvas{display:block;position:fixed;top:0;left:0}
+
+.echo-title{
+  position:fixed;
+  left:50%;
+  top:24px;
+  left:24px;
+  z-index:10;
+  pointer-events:none;
+}
+.echo-title h1{
+  font-size:14px;
+  font-weight:300;
+  letter-spacing:6px;
+  color:rgba(126,212,200,0.5);
+  text-transform:uppercase;
+  line-height:1;
+  text-shadow:
+    0 0 60px rgba(126,212,200,0.08),
+    0 0 120px rgba(133,183,235,0.05);
+}
+
+/* Music upload UI */
+.music-btn{
+  position:fixed;
+  top:24px;
+  right:24px;
+  z-index:20;
+  background:rgba(126,212,200,0.08);
+  border:1px solid rgba(126,212,200,0.15);
+  color:rgba(126,212,200,0.5);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;
+  font-weight:300;
+  letter-spacing:3px;
+  padding:10px 20px;
+  border-radius:40px;
+  cursor:pointer;
+  transition:all 0.4s ease;
+  text-transform:uppercase;
+  backdrop-filter:blur(8px);
+}
+.music-btn:hover{
+  background:rgba(126,212,200,0.15);
+  color:rgba(126,212,200,0.8);
+  border-color:rgba(126,212,200,0.3);
+}
+.music-btn.active{
+  background:rgba(237,147,177,0.12);
+  border-color:rgba(237,147,177,0.25);
+  color:rgba(237,147,177,0.7);
+}
+.now-playing{
+  position:fixed;
+  top:24px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:20;
+  color:rgba(126,212,200,0.3);
+  font-size:12px;
+  font-weight:300;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.8s ease;
+}
+.now-playing.show{opacity:1}
+input[type="file"]{display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="echo-title">
+  <h1>ECHO</h1>
+</div>
+
+<button class="music-btn" id="musicBtn">♪ Music</button>
+<input type="file" id="audioInput" accept="audio/*">
+<div class="now-playing" id="nowPlaying"></div>
+
+<script>
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+window.addEventListener('resize',resize);
+resize();
+
+// ── Audio Reactive Setup ──
+let audioCtx, analyser, dataArray, source, isPlaying=false;
+const musicBtn=document.getElementById('musicBtn');
+const audioInput=document.getElementById('audioInput');
+const nowPlaying=document.getElementById('nowPlaying');
+
+musicBtn.addEventListener('click',()=>audioInput.click());
+
+audioInput.addEventListener('change',async(e)=>{
+  const file=e.target.files[0];
+  if(!file)return;
+
+  if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') await audioCtx.resume();
+
+  if(source){source.stop();source.disconnect()}
+
+  const arrayBuffer=await file.arrayBuffer();
+  const audioBuffer=await audioCtx.decodeAudioData(arrayBuffer);
+
+  analyser=audioCtx.createAnalyser();
+  analyser.fftSize=256;
+  dataArray=new Uint8Array(analyser.frequencyBinCount);
+
+  source=audioCtx.createBufferSource();
+  source.buffer=audioBuffer;
+  source.connect(analyser);
+  analyser.connect(audioCtx.destination);
+  source.loop=true;
+  source.start();
+  isPlaying=true;
+
+  musicBtn.classList.add('active');
+  musicBtn.textContent='♪ Playing';
+  nowPlaying.textContent=file.name.replace(/\.[^.]+$/,'');
+  nowPlaying.classList.add('show');
+});
+
+function getAudioEnergy(){
+  if(!isPlaying||!analyser)return{bass:0,mid:0,high:0,avg:0};
+  analyser.getByteFrequencyData(dataArray);
+  const len=dataArray.length;
+  let bass=0,mid=0,high=0;
+  const third=Math.floor(len/3);
+  for(let i=0;i<third;i++) bass+=dataArray[i];
+  for(let i=third;i<third*2;i++) mid+=dataArray[i];
+  for(let i=third*2;i<len;i++) high+=dataArray[i];
+  bass/=(third*255);
+  mid/=(third*255);
+  high/=((len-third*2)*255);
+  const avg=(bass+mid+high)/3;
+  return{bass,mid,high,avg};
+}
+
+// ── Visuals ──
+const auroraColors=[
+  {r:126,g:212,b:200},
+  {r:133,g:183,b:235},
+  {r:175,g:169,b:236},
+  {r:237,g:147,b:177},
+  {r:245,g:196,b:179}
+];
+
+class Bubble{
+  constructor(){this.reset();this.y=Math.random()*H}
+  reset(){
+    this.x=Math.random()*W;
+    this.y=H+Math.random()*100;
+    this.baseR=Math.random()*18+4;
+    this.r=this.baseR;
+    this.baseSpeed=Math.random()*0.4+0.15;
+    this.speed=this.baseSpeed;
+    this.wobbleAmp=Math.random()*30+10;
+    this.wobbleSpeed=Math.random()*0.008+0.003;
+    this.wobbleOffset=Math.random()*Math.PI*2;
+    this.opacity=Math.random()*0.25+0.05;
+    this.color=auroraColors[Math.floor(Math.random()*auroraColors.length)];
+    this.pulseSpeed=Math.random()*0.02+0.01;
+    this.pulseOffset=Math.random()*Math.PI*2;
+  }
+  update(t,energy){
+    const boost=1+energy.bass*3;
+    this.speed=this.baseSpeed*boost;
+    this.r=this.baseR*(1+energy.mid*1.5);
+    this.y-=this.speed;
+    this.x+=Math.sin(t*this.wobbleSpeed+this.wobbleOffset)*0.3*(1+energy.high*2);
+    if(this.y<-50)this.reset();
+  }
+  draw(t,energy){
+    const pulse=1+Math.sin(t*this.pulseSpeed+this.pulseOffset)*0.15;
+    const r=this.r*pulse;
+    const opBoost=this.opacity*(1+energy.avg*2);
+    const {r:cr,g:cg,b:cb}=this.color;
+    const grad=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,r);
+    grad.addColorStop(0,`rgba(${cr},${cg},${cb},${opBoost*1.5})`);
+    grad.addColorStop(0.5,`rgba(${cr},${cg},${cb},${opBoost*0.6})`);
+    grad.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,r*2,0,Math.PI*2);
+    ctx.fillStyle=grad;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,r*0.7,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${cr},${cg},${cb},${opBoost*0.4})`;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(this.x-r*0.2,this.y-r*0.2,r*0.15,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,255,255,${opBoost*0.6})`;
+    ctx.fill();
+  }
+}
+
+const bubbles=[];
+for(let i=0;i<60;i++)bubbles.push(new Bubble());
+
+function drawWave(t,yBase,amp,freq,speed,color,opacity,lineWidth,energy){
+  const ampBoost=amp*(1+energy.bass*4);
+  const opBoost=opacity*(1+energy.avg*3);
+  ctx.beginPath();
+  ctx.moveTo(0,yBase);
+  for(let x=0;x<=W;x+=2){
+    const y=yBase+Math.sin(x*freq+t*speed)*ampBoost+Math.sin(x*freq*1.8+t*speed*0.7)*ampBoost*0.4;
+    ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle=`rgba(${color},${opBoost})`;
+  ctx.lineWidth=lineWidth*(1+energy.mid*2);
+  ctx.stroke();
+}
+
+let t=0;
+function animate(){
+  t++;
+  const energy=getAudioEnergy();
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0A1628';
+  ctx.fillRect(0,0,W,H);
+
+  bubbles.forEach(b=>{b.update(t,energy);b.draw(t,energy)});
+
+  // Waves sit in the lower portion, ECHO text floats above them
+  const waveY=H*0.86;
+  drawWave(t,waveY,    8, 0.008,0.015,'126,212,200',0.12,1.5,energy);
+  drawWave(t,waveY+6,  6, 0.01, 0.02, '133,183,235',0.10,1.0,energy);
+  drawWave(t,waveY+12,10,0.006,0.012,'175,169,236',0.08,1.2,energy);
+  drawWave(t,waveY+18, 5, 0.012,0.025,'237,147,177',0.06,0.8,energy);
+  drawWave(t,waveY+22, 4, 0.015,0.018,'245,196,179',0.05,0.6,energy);
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>

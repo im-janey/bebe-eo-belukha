@@ -14,9 +14,6 @@
     --text: #e8e6e3;
     --text-dim: #8a8a95;
     --accent-clover: #7ec88b;
-    --accent-honey: #e8b86d;
-    --accent-cool: #7ba3cf;
-    --accent-warm: #c4897a;
     --tag-bg: rgba(255,255,255,0.06);
   }
 
@@ -31,7 +28,7 @@
   }
 
   .header {
-    max-width: 960px;
+    max-width: 1200px;
     margin: 0 auto 32px;
     display: flex;
     align-items: baseline;
@@ -53,7 +50,7 @@
   }
 
   .table-wrap {
-    max-width: 960px;
+    max-width: 1200px;
     margin: 0 auto;
     overflow-x: auto;
     border-radius: 12px;
@@ -72,12 +69,12 @@
     background: rgba(255,255,255,0.03);
     font-family: 'Outfit', sans-serif;
     font-weight: 500;
-    font-size: 11.5px;
+    font-size: 13.5px;
     text-transform: uppercase;
     letter-spacing: 1.2px;
     color: var(--text-dim);
-    padding: 14px 18px;
-    text-align: left;
+    padding: 16px 18px;
+    text-align: center;
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -94,12 +91,11 @@
 
   td {
     padding: 16px 18px;
-    vertical-align: top;
+    vertical-align: middle;
+    text-align: center;
   }
 
-  td:first-child {
-    min-width: 120px;
-  }
+  .col-nickname { white-space: nowrap; }
 
   .char-name {
     font-family: 'Outfit', sans-serif;
@@ -114,21 +110,6 @@
     font-weight: 300;
     margin-top: 2px;
   }
-
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 8px;
-    position: relative;
-    top: -1px;
-  }
-
-  .clover .dot { background: #FF91A4; box-shadow: 0 0 8px rgba(255,145,164,0.3); }
-  .bebeo .dot { background: #95C8E8; box-shadow: 0 0 8px rgba(149,200,232,0.3); }
-  .roie .dot { background: #B8E986; box-shadow: 0 0 8px rgba(184,233,134,0.3); }
-  .kito .dot { background: #F7C94C; box-shadow: 0 0 8px rgba(247,201,76,0.3); }
 
   .tag {
     display: inline-block;
@@ -148,24 +129,57 @@
   }
 
   .position-text {
-    max-width: 220px;
+    min-width: 200px;
     font-size: 13px;
     line-height: 1.7;
+  }
+
+  .props-text {
+    min-width: 140px;
+    max-width: 160px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .palette-text {
+    font-size: 13px;
+    line-height: 1.7;
+    min-width: 75px;
+  }
+
+  .palette-text .palette-line1 {
+    display: block;
+  }
+
+  .palette-text .palette-line2 {
+    display: block;
   }
 
   .check { color: var(--accent-clover); }
   .cross { color: var(--text-dim); }
 
-  .palette-swatch {
+  .color-cell {
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+  }
+
+  .hex-code {
+    font-family: 'Outfit', monospace;
+    font-size: 11.5px;
+    color: var(--text-dim);
+  }
+
+  .color-name {
     font-size: 12.5px;
+    color: var(--text);
+    white-space: nowrap;
   }
 
   .swatch-dot {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-radius: 3px;
     border: 1px solid rgba(255,255,255,0.1);
   }
@@ -183,6 +197,7 @@
     justify-content: center;
     color: var(--text-dim);
     font-size: 11px;
+    margin: 0 auto;
   }
 
   @media (max-width: 640px) {
@@ -206,13 +221,13 @@
         <th>이미지</th>
         <th>캐릭터</th>
         <th>성별</th>
-        <th>별명</th>
-        <th>포지션</th>
         <th>MBTI</th>
+        <th>포지션</th>
         <th>쌍커풀</th>
         <th>팔레트</th>
         <th>대표컬러</th>
         <th>소품</th>
+        <th>별명</th>
         <th>인간화</th>
       </tr>
     </thead>
@@ -221,107 +236,92 @@
       <tr class="clover">
         <td><div class="img-placeholder"></div></td>
         <td>
-          <div class="char-name"><span class="dot"></span>클로벨</div>
+          <div class="char-name">클로벨</div>
           <div class="char-name-sub">Clobel</div>
         </td>
         <td>여</td>
-        <td><span class="tag">럭키</span></td>
-        <td class="position-text">맑고 우아한 목소리를 가진 메인 보컬(Clover🍀 + Bell🔔 = 행운의 맑은 소리)</td>
         <td><span class="tag mbti">INFP</span></td>
+        <td class="position-text">맑고 우아한 목소리를 가진 메인 보컬(Clover🍀 + Bell🔔 = 행운의 맑은 소리)</td>
         <td><span class="cross">✕</span></td>
+        <td class="palette-text"><span class="palette-line1">가을 웜</span><span class="palette-line2">뮤트</span></td>
         <td>
-          <div class="palette-swatch">
-            <span class="swatch-dot" style="background:#C4A882;"></span>
-            가을 웜뮤트
-          </div>
-        </td>
-        <td>
-          <div class="palette-swatch">
+          <div class="color-cell">
             <span class="swatch-dot" style="background:#FF91A4;"></span>
-            coral pink <span style="font-size:11px;color:#8a8a95;font-family:'Outfit',monospace">#FF91A4</span>
+            <span class="hex-code">#FF91A4</span>
+            <div class="color-name">coral pink</div>
           </div>
         </td>
-        <td class="position-text">조개 귀걸이/목걸이/왕관</td>
+        <td class="props-text">조개 귀걸이/목걸이/왕관</td>
+        <td class="col-nickname"><span class="tag">럭키</span></td>
         <td><div class="img-placeholder"></div></td>
       </tr>
       <!-- 베베오 -->
       <tr class="bebeo">
         <td><div class="img-placeholder"></div></td>
         <td>
-          <div class="char-name"><span class="dot"></span>베베오</div>
+          <div class="char-name">베베오</div>
           <div class="char-name-sub">Bébeo</div>
         </td>
         <td>여</td>
-        <td><span class="tag">비키</span></td>
-        <td class="position-text">순수하고 엉뚱한 메인 마스코트 👑 (황금 막내)</td>
         <td><span class="tag mbti">INTJ</span></td>
+        <td class="position-text">순수하고 엉뚱한 메인 마스코트 👑 (황금 막내)</td>
         <td><span class="check">○</span></td>
+        <td class="palette-text"><span class="palette-line1">여름 쿨</span><span class="palette-line2">라이트</span></td>
         <td>
-          <div class="palette-swatch">
-            <span class="swatch-dot" style="background:#B6E3D4;"></span>
-            여름 쿨라이트
-          </div>
-        </td>
-        <td>
-          <div class="palette-swatch">
+          <div class="color-cell">
             <span class="swatch-dot" style="background:#95C8E8;"></span>
-            clear sky <span style="font-size:11px;color:#8a8a95;font-family:'Outfit',monospace">#95C8E8</span>
+            <span class="hex-code">#95C8E8</span>
+            <div class="color-name">clear sky</div>
           </div>
         </td>
-        <td class="position-text">구름 헤어핀/물방울 둥둥</td>
+        <td class="props-text">구름 헤어핀/물방울 둥둥</td>
+        <td class="col-nickname"><span class="tag">비키</span></td>
         <td><div class="img-placeholder"></div></td>
       </tr>
       <!-- 로이 -->
+      <tr class="roie">
         <td><div class="img-placeholder"></div></td>
         <td>
-          <div class="char-name"><span class="dot"></span>로이</div>
+          <div class="char-name">로이</div>
           <div class="char-name-sub">Roie</div>
         </td>
         <td>여</td>
-        <td><span class="tag">미키</span></td>
-        <td class="position-text">시크하고 장난과 웃음이 많으며 다재다능한 멤버</td>
         <td><span class="tag mbti">INFJ</span></td>
+        <td class="position-text">시크하고 장난과 웃음이 많으며 다재다능한 멤버</td>
         <td><span class="cross">✕</span></td>
+        <td class="palette-text"><span class="palette-line1">봄 웜</span><span class="palette-line2">비비드</span></td>
         <td>
-          <div class="palette-swatch">
-            <span class="swatch-dot" style="background:#D4A5C4;"></span>
-            봄 웜 비비드
-          </div>
-        </td>
-        <td>
-          <div class="palette-swatch">
+          <div class="color-cell">
             <span class="swatch-dot" style="background:#B8E986;"></span>
-            fresh lime <span style="font-size:11px;color:#8a8a95;font-family:'Outfit',monospace">#B8E986</span>
+            <span class="hex-code">#B8E986</span>
+            <div class="color-name">fresh lime</div>
           </div>
         </td>
-        <td class="position-text">클로버 목걸이/귀걸이</td>
+        <td class="props-text">클로버 목걸이/귀걸이</td>
+        <td class="col-nickname"><span class="tag">미키</span></td>
         <td><div class="img-placeholder"></div></td>
       </tr>
       <!-- 키토 -->
       <tr class="kito">
         <td><div class="img-placeholder"></div></td>
         <td>
-          <div class="char-name"><span class="dot"></span>키토</div>
+          <div class="char-name">키토</div>
           <div class="char-name-sub">Kito</div>
         </td>
         <td>여</td>
-        <td><span class="tag">토키</span></td>
-        <td class="position-text">든든하고 따뜻한 팀의 중심. 발랄하고 해맑은 개그캐</td>
         <td><span class="tag mbti">ISFP</span></td>
+        <td class="position-text">든든하고 따뜻한 팀의 중심. 발랄하고 해맑은 개그캐</td>
         <td><span class="cross">✕</span></td>
+        <td><span class="empty">미정</span></td>
         <td>
-          <div class="palette-swatch">
-            <span class="swatch-dot" style="background:#aaa;"></span>
-            <span class="empty">미정</span>
-          </div>
-        </td>
-        <td>
-          <div class="palette-swatch">
+          <div class="color-cell">
             <span class="swatch-dot" style="background:#F7C94C;"></span>
-            sunny gold <span style="font-size:11px;color:#8a8a95;font-family:'Outfit',monospace">#F7C94C</span>
+            <span class="hex-code">#F7C94C</span>
+            <div class="color-name">sunny gold</div>
           </div>
         </td>
-        <td class="position-text">작은 왕별 안테나</td>
+        <td class="props-text">작은 왕별 안테나</td>
+        <td class="col-nickname"><span class="tag">토키</span></td>
         <td><div class="img-placeholder"></div></td>
       </tr>
     </tbody>
