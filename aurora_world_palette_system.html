@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora World Palette System — Echo Entertainment</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    background: #fafaf7;
+    color: #2c2c2a;
+    line-height: 1.6;
+    padding: 2rem 1rem;
+    color-scheme: light;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 0.5rem;
+    color: #2c2c2a;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #5f5e5a;
+    margin: 0 0 1.5rem;
+  }
+
+  .matrix {
+    background: #f1efe8;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .matrix table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6px;
+    font-size: 12px;
+  }
+
+  .matrix td.label {
+    width: 84px;
+    padding: 4px 8px;
+    font-weight: 500;
+  }
+
+  .matrix td.header {
+    text-align: center;
+    padding: 6px 0;
+    font-weight: 500;
+  }
+
+  .matrix td.header .emotion {
+    display: block;
+    font-size: 10px;
+    color: #888780;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .matrix td.swatch {
+    border-radius: 6px;
+    height: 36px;
+  }
+
+  .examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .example-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 0.5px solid rgba(0,0,0,0.08);
+    padding: 1rem 1.25rem;
+  }
+
+  .example-card .combo {
+    font-size: 13px;
+    color: #5f5e5a;
+    margin: 0 0 4px;
+  }
+
+  .example-card .meaning {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+    color: #2c2c2a;
+  }
+
+  .footer {
+    font-size: 11px;
+    color: #888780;
+    text-align: right;
+    margin-top: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Aurora world palette system</h1>
+  <p class="subtitle">환경 = 세로축 (세계관의 공간) · 감정 = 가로축 (캐릭터의 내면)</p>
+
+  <div class="matrix">
+    <table>
+      <thead>
+        <tr>
+          <td class="label"></td>
+          <td class="header" style="color:#1D9E75;">algae<span class="emotion">disgust</span></td>
+          <td class="header" style="color:#378ADD;">tide<span class="emotion">sad</span></td>
+          <td class="header" style="color:#7F77DD;">mist<span class="emotion">fear</span></td>
+          <td class="header" style="color:#D4537E;">coral<span class="emotion">anger</span></td>
+          <td class="header" style="color:#D85A30;">glow<span class="emotion">joy</span></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label" style="color:#042C53;">abyss</td>
+          <td class="swatch" style="background:#1D3A5C;"></td>
+          <td class="swatch" style="background:#2A4A7A;"></td>
+          <td class="swatch" style="background:#3A4078;"></td>
+          <td class="swatch" style="background:#4A355A;"></td>
+          <td class="swatch" style="background:#3D3340;"></td>
+        </tr>
+        <tr>
+          <td class="label" style="color:#0C447C;">deep</td>
+          <td class="swatch" style="background:#2E6A70;"></td>
+          <td class="swatch" style="background:#3278AA;"></td>
+          <td class="swatch" style="background:#5A6AB0;"></td>
+          <td class="swatch" style="background:#8A4A6A;"></td>
+          <td class="swatch" style="background:#9A5A4A;"></td>
+        </tr>
+        <tr>
+          <td class="label" style="color:#0F6E56;">echo mint</td>
+          <td class="swatch" style="background:#5DCAA5;"></td>
+          <td class="swatch" style="background:#7FCAB8;"></td>
+          <td class="swatch" style="background:#A5BDD5;"></td>
+          <td class="swatch" style="background:#D4A8B5;"></td>
+          <td class="swatch" style="background:#E8B8A0;"></td>
+        </tr>
+        <tr>
+          <td class="label" style="color:#185FA5;">frost</td>
+          <td class="swatch" style="background:#C8E8D8;"></td>
+          <td class="swatch" style="background:#C8DCF0;"></td>
+          <td class="swatch" style="background:#D4CCEC;"></td>
+          <td class="swatch" style="background:#F0C8D4;"></td>
+          <td class="swatch" style="background:#F5D4BC;"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="examples">
+    <div class="example-card">
+      <p class="combo">abyss × tide</p>
+      <p class="meaning">심해의 슬픔 — 벨루가가 가장 본연의 모습일 때</p>
+    </div>
+    <div class="example-card">
+      <p class="combo">frost × glow</p>
+      <p class="meaning">빙하 위 작은 기쁨 — emotional ver 메인 톤</p>
+    </div>
+    <div class="example-card">
+      <p class="combo">echo mint × mist</p>
+      <p class="meaning">전환 직전의 두려움 — trigger 순간</p>
+    </div>
+  </div>
+
+  <p class="footer">Echo Entertainment · Aurora world palette system · 2026.04</p>
+
+</div>
+
+</body>
+</html>

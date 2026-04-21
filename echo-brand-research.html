@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echo Brand Research — Comparable Brand Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --abyss: #0a1628;
+    --deep: #1a2744;
+    --echo-mint: #7ecfc0;
+    --frost: #c8dde8;
+    --aurora-mint: #1ed0c2;
+    --aurora-blue: #4a83f5;
+    --aurora-violet: #9b7c2b;
+    --aurora-pink: #d81838;
+    --warm-glow: #f5d4ae;
+    --text-primary: #e8ecf2;
+    --text-secondary: #8fa3be;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Space Grotesk', sans-serif;
+    background: var(--abyss);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    padding: 60px 0 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--card-border);
+  }
+  header .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--echo-mint);
+    background: rgba(126,207,192,0.1);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  header h1 span { color: var(--echo-mint); }
+  header .subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+  header .meta {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+  }
+
+  /* Section */
+  section { padding: 48px 0; }
+  section + section { border-top: 1px solid var(--card-border); }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--echo-mint);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  /* Brand Cards */
+  .brand-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .brand-card.lofi::before { background: linear-gradient(90deg, #e8a87c, #d4a574, #c9956a); }
+  .brand-card.headspace::before { background: linear-gradient(90deg, #FF7E1D, #FFCE00, #00A4FF); }
+  .brand-card.naevis::before { background: linear-gradient(90deg, #8b5cf6, #3b82f6, #06b6d4); }
+  .brand-card.butter::before { background: linear-gradient(90deg, #fcd34d, #fbbf24, #f59e0b); }
+
+  .brand-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .brand-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--echo-mint);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  .brand-tagline {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+
+  /* Element Grid */
+  .element-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .element {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .element-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--echo-mint);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .element-value {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+  }
+  .element-value small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+
+  /* Color swatches */
+  .swatches {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Key Takeaway */
+  .takeaway {
+    background: rgba(126,207,192,0.06);
+    border-left: 3px solid var(--echo-mint);
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    margin-top: 16px;
+  }
+  .takeaway-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--echo-mint);
+    margin-bottom: 4px;
+  }
+  .takeaway p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Comparison Table */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 24px 0;
+  }
+  .comparison-table th {
+    text-align: left;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid var(--card-border);
+    font-weight: 500;
+    color: var(--echo-mint);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .comparison-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  .comparison-table tr:first-child td {
+    color: var(--echo-mint);
+    font-weight: 500;
+  }
+  .comparison-table .check { color: var(--echo-mint); }
+  .comparison-table .partial { color: #fbbf24; }
+  .comparison-table .miss { color: #ef4444; opacity: 0.5; }
+
+  /* Implications */
+  .implication-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .implication-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .implication-card .emoji { font-size: 1.5rem; margin-bottom: 8px; }
+  .implication-card h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .implication-card p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.6rem; }
+    .element-grid { grid-template-columns: 1fr; }
+    .brand-card { padding: 20px; }
+    .comparison-table { font-size: 0.75rem; }
+    .comparison-table th, .comparison-table td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="tag">🔅 AI Native Design — 개별 과제</div>
+    <h1>Comparable Brand Analysis<br>for <span>Echo</span></h1>
+    <p class="subtitle">캐릭터 IP + K-pop 감성 + 웰니스를 결합한 Echo 브랜드의 포지셔닝을 위한<br>유사 브랜드 4개 체계적 비교 분석</p>
+    <p class="meta">김서현 · 2026.04.14 · Brand Design Elements 프레임워크 기반</p>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ===== 01. Lofi Girl ===== -->
+<section>
+  <div class="brand-card lofi">
+    <div class="brand-header">
+      <div class="brand-number">01</div>
+      <div>
+        <div class="brand-name">Lofi Girl</div>
+        <div class="brand-tagline">캐릭터 IP × 음악 × Day/Night 스트림 — 구조적으로 가장 유사</div>
+      </div>
+    </div>
+
+    <div class="element-grid">
+      <div class="element">
+        <div class="element-label">Name</div>
+        <div class="element-value">
+          Lofi Girl
+          <small>2021년 ChilledCow에서 리브랜딩. 캐릭터가 브랜드명이 됨</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Logo / Symbol</div>
+        <div class="element-value">
+          캐릭터 Jade의 실루엣이 곧 로고
+          <small>별도 로고타입 없이 캐릭터=브랜드. Lofi Records 서브 로고 운영</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Colour</div>
+        <div class="element-value">
+          따뜻한 앰버/오렌지 톤 + 네이비/블루
+          <small>낮 스트림: 따뜻한 톤 · 밤 스트림: 다크블루+보라</small>
+          <div class="swatches">
+            <div class="swatch" style="background:#e8a87c"></div>
+            <div class="swatch" style="background:#d4a574"></div>
+            <div class="swatch" style="background:#2d2d5e"></div>
+            <div class="swatch" style="background:#1a1a3e"></div>
+            <div class="swatch" style="background:#f5e6d0"></div>
+          </div>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Picture</div>
+        <div class="element-value">
+          애니메이션 루프 영상
+          <small>창가에서 공부하는 소녀+고양이. 시간대별 하늘 변화. Lyon 배경</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Slogan</div>
+        <div class="element-value">
+          "beats to relax/study to"
+          <small>스트림 타이틀이 슬로건 역할. 직관적으로 용도를 전달</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Font</div>
+        <div class="element-value">
+          소프트 산세리프 + 손글씨 느낌
+          <small>로파이 감성에 맞는 캐주얼 타이포. 유튜브 썸네일용 커스텀</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Characters</div>
+        <div class="element-value">
+          Jade(Lofi Girl) + Synthwave Boy + 고양이/강아지
+          <small>2023년 Synthwave Boy 추가로 유니버스 확장. 캐릭터 간 스토리 전개</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Packages</div>
+        <div class="element-value">
+          YouTube 24/7 스트림(5개) · Lofi Records 레이블 · 바이닐/피규어 굿즈 · Spotify 플레이리스트 · 뮤직비디오
+          <small>구독자 1,500만+. 스트림 누적 조회 20억+</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-title">→ Echo에의 시사점</div>
+      <p>Day/Night 이원 구조가 Echo와 가장 유사. Lofi Girl은 캐릭터 하나(Jade)로 시작해 점진적으로 유니버스를 확장했고, 캐릭터=브랜드 전략으로 리브랜딩에 성공. Echo의 Aria(Day 인어 ↔ Night 벨루가)도 하나의 캐릭터가 두 형태로 변하는 구조이므로, Lofi Girl처럼 캐릭터 중심 스토리텔링으로 팬 유대감을 구축하는 전략이 참고할 만함. 다만 Lofi Girl에 없는 K-pop + ASMR 요소가 Echo의 차별점.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02. Headspace ===== -->
+<section>
+  <div class="brand-card headspace">
+    <div class="brand-header">
+      <div class="brand-number">02</div>
+      <div>
+        <div class="brand-name">Headspace</div>
+        <div class="brand-tagline">일러스트 캐릭터 × 웰니스 앱 — 비주얼 시스템의 모범</div>
+      </div>
+    </div>
+
+    <div class="element-grid">
+      <div class="element">
+        <div class="element-label">Name</div>
+        <div class="element-value">
+          Headspace
+          <small>2010년 설립. "마음의 공간"이라는 직관적 의미. 소문자 표기로 친근함 강조</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Logo / Symbol</div>
+        <div class="element-value">
+          오렌지 원(dot) + 소문자 워드마크
+          <small>불교 수행복 색에서 영감. 원=이마의 정신 에너지, 불완전한 원=완벽하지 않아도 괜찮다는 메시지</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Colour</div>
+        <div class="element-value">
+          시그니처 오렌지(#FF7E1D) 리드 + 다채로운 보조 팔레트
+          <small>Blue Ribbon, Supernova, Green Haze, Azure Radiance. 감정의 다양성을 색으로 표현</small>
+          <div class="swatches">
+            <div class="swatch" style="background:#FF7E1D"></div>
+            <div class="swatch" style="background:#FFCE00"></div>
+            <div class="swatch" style="background:#00A4FF"></div>
+            <div class="swatch" style="background:#01A652"></div>
+            <div class="swatch" style="background:#413D45"></div>
+          </div>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Picture</div>
+        <div class="element-value">
+          시각적 메타포 중심 일러스트레이션
+          <small>추상적 감정을 은유로 표현. 날카로운 모서리 배제, 부드러운 곡선만 사용. 2024년 실사 사진 추가</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Slogan</div>
+        <div class="element-value">
+          "Be kind to your mind"
+          <small>명상을 어렵고 거창한 것이 아닌, 자기 돌봄의 일상적 행위로 포지셔닝</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Font</div>
+        <div class="element-value">
+          Headspace Aperçu (커스텀 타입페이스)
+          <small>Colophon Foundry와 협업. Aperçu 기반 커스텀. 오렌지 스마일의 곡선을 글자에 반영. 장난스러우면서도 기능적</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Characters</div>
+        <div class="element-value">
+          오렌지 스마일 캐릭터 (다양한 감정 표현)
+          <small>특정 이름 없음. 다양한 형태·크기·색으로 변형. 감정별 다른 표정. 캐릭터=브랜드 감정 언어</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Packages</div>
+        <div class="element-value">
+          모바일 앱(명상·수면·집중) · Netflix 시리즈 · YouTube Kids 콜라보 · 1:1 코칭 · EAP 기업 서비스
+          <small>1억+ 사용자. 2021년 Ginger와 합병 후 종합 멘탈헬스 플랫폼으로 확장</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-title">→ Echo에의 시사점</div>
+      <p>캐릭터가 '이름 있는 개체'가 아니라 '감정 언어 시스템'으로 작동하는 점이 독특. Echo의 Aria도 Day(활기)/Night(고요) 두 감정 모드를 가진 캐릭터이므로, Headspace처럼 감정 상태별 비주얼 시스템(표정, 색상, 움직임)을 구축하면 브랜드 일관성을 높일 수 있음. 또한 커스텀 타입페이스가 브랜드 톤을 강화하는 방식은 Echo의 Space Grotesk + 프리텐다드 조합에 참고할 만함.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03. nævis ===== -->
+<section>
+  <div class="brand-card naevis">
+    <div class="brand-header">
+      <div class="brand-number">03</div>
+      <div>
+        <div class="brand-name">nævis</div>
+        <div class="brand-tagline">버추얼 캐릭터 IP × K-pop × 세계관 확장 — IP 전략의 참고</div>
+      </div>
+    </div>
+
+    <div class="element-grid">
+      <div class="element">
+        <div class="element-label">Name</div>
+        <div class="element-value">
+          nævis (나이비스)
+          <small>SM Entertainment 최초 버추얼 아티스트. æ 합자로 디지털+아날로그 경계를 시각화</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Logo / Symbol</div>
+        <div class="element-value">
+          타이포 중심 로고 + 다양한 비주얼 폼
+          <small>Hyperreal, Casual 3D, Toon, Chibi 등 플랫폼별 스타일 변형. 고정 로고보다 유연한 비주얼 시스템</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Colour</div>
+        <div class="element-value">
+          미래적 바이올렛 + 사이버 블루 + 네온 톤
+          <small>aespa Kwangya 세계관과 연결. 메탈릭/홀로그래픽 질감</small>
+          <div class="swatches">
+            <div class="swatch" style="background:#8b5cf6"></div>
+            <div class="swatch" style="background:#3b82f6"></div>
+            <div class="swatch" style="background:#06b6d4"></div>
+            <div class="swatch" style="background:#1a1a2e"></div>
+            <div class="swatch" style="background:#c4b5fd"></div>
+          </div>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Picture</div>
+        <div class="element-value">
+          AI 생성 + VFX 기반 비주얼
+          <small>LG Uplus ixi-GEN 기술 협업. 실사 촬영에 AI 페이스 스왑. 도시 배경의 SF 무드</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Slogan</div>
+        <div class="element-value">
+          "Naevis is coming to the real world"
+          <small>디지털→현실 세계 진입 내러티브. 세계관 자체가 브랜드 메시지</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Font</div>
+        <div class="element-value">
+          모던 산세리프 + 글리치/코드 타이포
+          <small>디지털 감성 강조. 티저에서 코드 형태 텍스트 사용. SM 자체 타입 시스템 활용</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Characters</div>
+        <div class="element-value">
+          nævis 단독 IP (aespa 세계관 스핀오프)
+          <small>P.O.S(Port of Soul)를 여는 조력자 → 독립 아티스트로 진화. AI 합성 음성 사용</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Packages</div>
+        <div class="element-value">
+          솔로 싱글(Done, Sensitive) · MV · 음악방송 출연 · 서울디자인재단 앰버서더 · 향후 웹툰·게임·굿즈 확장 예정
+          <small>2024.09 데뷔. 팬 반응 엇갈림(기술력 인정 vs 실제 아이돌 선호)</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-title">→ Echo에의 시사점</div>
+      <p>캐릭터 IP를 음악·웹툰·게임·굿즈로 확장하는 멀티 IP 전략은 Echo의 향후 로드맵(수면 앱/굿즈)과 연결됨. 다만 nævis는 대형 기획사 자본+기술 기반이라 개인 프로젝트와 규모가 다르고, AI 합성 음성에 대한 팬 저항이 있었다는 점에서 Echo는 오히려 인간적 감성(직접 작사·작곡)을 차별점으로 가져갈 수 있음. 플랫폼별 비주얼 변형(Hyperreal→Toon→Chibi) 전략은 Echo의 Day 인어(K-pop MV 스타일) ↔ Night 벨루가(3D 캐릭터 ASMR) 이원 비주얼에 적용 가능.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04. BUTTER SHOP ===== -->
+<section>
+  <div class="brand-card butter">
+    <div class="brand-header">
+      <div class="brand-number">04</div>
+      <div>
+        <div class="brand-name">BUTTER SHOP (버터샵)</div>
+        <div class="brand-tagline">한국 캐릭터 IP × 힐링 라이프스타일 — K-감성의 참고</div>
+      </div>
+    </div>
+
+    <div class="element-grid">
+      <div class="element">
+        <div class="element-label">Name</div>
+        <div class="element-value">
+          BUTTER / 버터
+          <small>"버터처럼 달콤한 휴식과 기쁨"이라는 감각적 네이밍. 일상의 작은 행복을 브랜드화</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Logo / Symbol</div>
+        <div class="element-value">
+          버터 패밀리 캐릭터 + 타이포 로고
+          <small>밀크캣 캐릭터가 시그니처. 홍대 매장 앞 거대 캐릭터 조형물</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Colour</div>
+        <div class="element-value">
+          따뜻한 크림/옐로우 + 파스텔 톤
+          <small>버터색(따뜻한 노랑) 기반. 전체적으로 부드럽고 포근한 팔레트</small>
+          <div class="swatches">
+            <div class="swatch" style="background:#fcd34d"></div>
+            <div class="swatch" style="background:#fef3c7"></div>
+            <div class="swatch" style="background:#fbbf24"></div>
+            <div class="swatch" style="background:#fff7ed"></div>
+            <div class="swatch" style="background:#f9a8d4"></div>
+          </div>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Picture</div>
+        <div class="element-value">
+          캐릭터 중심 라이프스타일 이미지
+          <small>문구류·홈굿즈에 캐릭터 적용. 실제 제품 사진 + 캐릭터 일러스트 혼합</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Slogan</div>
+        <div class="element-value">
+          "일상 속 달콤한 휴식"
+          <small>거창하지 않은, 작고 소소한 행복 추구. 힐링/위로 콘셉트</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Font</div>
+        <div class="element-value">
+          둥근 산세리프 + 손글씨 한글
+          <small>귀여움과 따뜻함을 강조하는 라운드형 타이포. 한글 감성 살림</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Characters</div>
+        <div class="element-value">
+          Butter Family (밀크캣 중심)
+          <small>다양한 동물 캐릭터 패밀리. 각 캐릭터별 성격 설정. 이너차일드 감성 자극</small>
+        </div>
+      </div>
+      <div class="element">
+        <div class="element-label">Packages</div>
+        <div class="element-value">
+          문구(스티커·노트·펜) · 홈굿즈(쿠션·머그) · 오프라인 매장(홍대) · 온라인 스토어 · 팝업스토어
+          <small>합리적 가격대. 한국 Z세대 여성 주요 타겟</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-title">→ Echo에의 시사점</div>
+      <p>한국 시장에서 캐릭터 IP가 '힐링'과 결합해 성공한 사례. Echo도 한국 Z세대 여성(2030)을 타겟하므로, BUTTER SHOP처럼 캐릭터가 일상에 스며드는 굿즈 전략이 참고됨. 다만 BUTTER SHOP은 디지털 콘텐츠가 약하고 음악 요소가 없어서 Echo는 디지털 우선(YouTube MV + ASMR) → 물리적 굿즈로의 확장 순서로 차별화 가능.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Comparison Table ===== -->
+<section>
+  <div class="section-label">Comparative Analysis</div>
+  <div class="section-title">Brand Design Elements 비교표</div>
+
+  <div style="overflow-x:auto;">
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Element</th>
+        <th>Echo (나)</th>
+        <th>Lofi Girl</th>
+        <th>Headspace</th>
+        <th>nævis</th>
+        <th>BUTTER SHOP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Name 전략</strong></td>
+        <td>Echo — 벨루가 에코로케이션 + 소리의 울림</td>
+        <td>캐릭터명 = 브랜드명</td>
+        <td>추상적 개념(마음의 공간)</td>
+        <td>세계관 캐릭터명</td>
+        <td>감각적 은유(버터=달콤함)</td>
+      </tr>
+      <tr>
+        <td><strong>Logo</strong></td>
+        <td>벨루가 실루엣 + 음파 패턴</td>
+        <td>캐릭터 일러스트</td>
+        <td>오렌지 원(미니멀)</td>
+        <td>타이포 + 비주얼 변형</td>
+        <td>캐릭터 + 타이포</td>
+      </tr>
+      <tr>
+        <td><strong>Colour</strong></td>
+        <td>Abyss/Deep + Echo Mint + Aurora 악센트</td>
+        <td>웜 앰버 + 네이비</td>
+        <td>시그니처 오렌지 + 다채로운 보조</td>
+        <td>바이올렛 + 사이버 블루</td>
+        <td>크림 옐로우 + 파스텔</td>
+      </tr>
+      <tr>
+        <td><strong>Day/Night 구분</strong></td>
+        <td class="check">✅ 인어(Day) / 벨루가(Night)</td>
+        <td class="check">✅ study / sleep 스트림</td>
+        <td class="partial">△ 시간대별 추천</td>
+        <td class="miss">✕</td>
+        <td class="miss">✕</td>
+      </tr>
+      <tr>
+        <td><strong>캐릭터 IP</strong></td>
+        <td class="check">✅ Aria (이중 형태)</td>
+        <td class="check">✅ Jade + Synthwave Boy</td>
+        <td class="partial">△ 이름 없는 추상 캐릭터</td>
+        <td class="check">✅ nævis (AI 가상인간)</td>
+        <td class="check">✅ Butter Family</td>
+      </tr>
+      <tr>
+        <td><strong>K-pop 감성</strong></td>
+        <td class="check">✅ MV + synth pop</td>
+        <td class="miss">✕</td>
+        <td class="miss">✕</td>
+        <td class="check">✅ K-pop 산업 내</td>
+        <td class="partial">△ 한국 감성</td>
+      </tr>
+      <tr>
+        <td><strong>웰니스/수면</strong></td>
+        <td class="check">✅ ASMR + 수면유도</td>
+        <td class="partial">△ 릴랙스 음악</td>
+        <td class="check">✅ 명상·수면·코칭</td>
+        <td class="miss">✕</td>
+        <td class="partial">△ 힐링 감성</td>
+      </tr>
+      <tr>
+        <td><strong>음악 중심</strong></td>
+        <td class="check">✅ 작사작곡 기반</td>
+        <td class="check">✅ Lofi Records</td>
+        <td class="miss">✕</td>
+        <td class="check">✅ AI 음성 싱글</td>
+        <td class="miss">✕</td>
+      </tr>
+      <tr>
+        <td><strong>플랫폼</strong></td>
+        <td>YouTube + 향후 앱</td>
+        <td>YouTube + Spotify</td>
+        <td>자체 앱 + Netflix</td>
+        <td>YouTube + 음악방송</td>
+        <td>오프라인 매장 + 온라인</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===== Key Implications ===== -->
+<section>
+  <div class="section-label">Strategic Implications</div>
+  <div class="section-title">Echo 브랜딩에 적용할 인사이트</div>
+
+  <div class="implication-grid">
+    <div class="implication-card">
+      <div class="emoji">🐋</div>
+      <h4>캐릭터 = 브랜드</h4>
+      <p>Lofi Girl처럼 Aria(벨루가/인어)가 Echo 그 자체가 되는 구조. 별도 로고보다 캐릭터가 브랜드를 대표하도록 설계</p>
+    </div>
+    <div class="implication-card">
+      <div class="emoji">🌙</div>
+      <h4>Day/Night 비주얼 시스템</h4>
+      <p>Lofi Girl의 스트림 분리 + Headspace의 감정별 색상 시스템을 결합. Day(따뜻한 Aurora 톤) ↔ Night(Abyss+Deep 톤)의 명확한 비주얼 전환</p>
+    </div>
+    <div class="implication-card">
+      <div class="emoji">🎵</div>
+      <h4>인간적 감성이 차별점</h4>
+      <p>nævis의 AI 합성 음성에 대한 팬 저항에서 배우기. Echo는 직접 작사·작곡한 진짜 감정을 담는 것이 기술 중심 경쟁자와의 차별점</p>
+    </div>
+    <div class="implication-card">
+      <div class="emoji">✨</div>
+      <h4>디지털 → 물리적 확장</h4>
+      <p>YouTube 콘텐츠(MV+ASMR)로 시작 → BUTTER SHOP처럼 굿즈(수면 마스크, 피규어) → Calm처럼 수면 앱으로 단계적 확장</p>
+    </div>
+  </div>
+
+  <div class="takeaway" style="margin-top:32px;">
+    <div class="takeaway-title">→ 빈 포지션 확인</div>
+    <p>4개 브랜드 분석 결과, <strong>캐릭터 IP + K-pop 감성 + 웰니스(ASMR/수면) + 음악 콘텐츠</strong>를 모두 결합한 브랜드는 현재 부재. 각 브랜드가 2~3개 요소를 보유하지만, 4가지를 동시에 품은 브랜드는 Echo가 유일한 포지션. "Sing by day, Drift by night."라는 슬로건이 이 포지셔닝을 정확히 요약하고 있음.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>Echo Brand Research · AI Native Design 🔅 · 한동대학교 2026-1 · 김서현</p>
+  </div>
+</footer>
+
+</body>
+</html>
